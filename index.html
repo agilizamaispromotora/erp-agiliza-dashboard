@@ -8,19 +8,21 @@
   <style>
     :root {
       --azul: #0B2C6B;
+      --azul2: #1f4e79;
       --laranja: #f58220;
       --fundo: #f5f7fb;
       --texto: #1f2937;
       --cinza: #64748b;
       --branco: #ffffff;
       --borda: #e5e7eb;
+      --verde: #16a34a;
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
     body {
@@ -28,237 +30,387 @@
       color: var(--texto);
     }
 
-    .container {
-      padding: 30px;
+    .layout {
+      display: flex;
+      min-height: 100vh;
     }
 
-    .topo {
+    .sidebar {
+      width: 250px;
+      background: var(--azul);
+      color: white;
+      padding: 24px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+    }
+
+    .logo {
       background: white;
-      border-radius: 24px;
-      padding: 25px;
-      margin-bottom: 25px;
+      color: var(--azul);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 28px;
+    }
+
+    .menu-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      opacity: .65;
+      margin-bottom: 10px;
+    }
+
+    .menu-item {
+      padding: 13px 14px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      background: rgba(255,255,255,.08);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .content {
+      margin-left: 250px;
+      padding: 28px;
+      width: calc(100% - 250px);
+    }
+
+    .header {
+      background: white;
+      border-radius: 26px;
+      padding: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, .06);
+      border: 1px solid var(--borda);
+      margin-bottom: 26px;
     }
 
-    .topo h1 {
+    .header h1 {
       color: var(--azul);
       font-size: 32px;
+      margin-bottom: 6px;
     }
 
-    .topo p {
+    .header p {
       color: var(--cinza);
-      margin-top: 5px;
+      font-size: 14px;
     }
 
     .status {
       background: #dcfce7;
-      color: #166534;
+      color: var(--verde);
       padding: 12px 18px;
       border-radius: 999px;
-      font-weight: bold;
-    }
-
-    .titulo {
-      color: var(--azul);
-      font-size: 24px;
-      margin-bottom: 18px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin-bottom: 30px;
-    }
-
-    .card {
-      background: linear-gradient(135deg, var(--azul), #1f4e79);
-      color: white;
-      padding: 24px;
-      border-radius: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-    }
-
-    .card.orange {
-      background: linear-gradient(135deg, var(--laranja), #ff9d45);
-    }
-
-    .label {
+      font-weight: 700;
       font-size: 14px;
-      opacity: 0.8;
-      margin-bottom: 10px;
     }
 
-    .valor {
-      font-size: 30px;
-      font-weight: bold;
+    .section {
+      margin-bottom: 28px;
     }
 
-    .bloco {
-      background: white;
-      border-radius: 24px;
-      padding: 24px;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    }
-
-    .bloco h2 {
+    .section h2 {
       color: var(--azul);
-      margin-bottom: 20px;
+      font-size: 23px;
+      margin-bottom: 16px;
     }
 
-    .mini-grid {
+    .grid-5 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(5, 1fr);
       gap: 16px;
     }
 
-    .mini-card {
-      background: var(--fundo);
-      border: 1px solid var(--borda);
-      border-radius: 18px;
-      padding: 18px;
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
     }
 
-    .mini-card .titulo-card {
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 22px;
+      border: 1px solid var(--borda);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, .05);
+    }
+
+    .card-blue {
+      background: linear-gradient(135deg, var(--azul), var(--azul2));
+      color: white;
+      border: none;
+    }
+
+    .card-orange {
+      background: linear-gradient(135deg, var(--laranja), #ff9f45);
+      color: white;
+      border: none;
+    }
+
+    .label {
+      font-size: 13px;
+      opacity: .82;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .value {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .mini-value {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--azul);
+      margin-top: 8px;
+    }
+
+    .money-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--laranja);
+      margin-top: 8px;
+    }
+
+    .footer {
       color: var(--cinza);
       font-size: 13px;
-      margin-bottom: 8px;
+      text-align: center;
+      margin-top: 28px;
     }
 
-    .mini-card .numero {
-      font-size: 26px;
-      font-weight: bold;
-      color: var(--azul);
-    }
-
-    @media(max-width: 768px) {
-      .container {
-        padding: 16px;
-      }
-
-      .topo {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-      }
+    @media (max-width: 1000px) {
+      .sidebar { display: none; }
+      .content { margin-left: 0; width: 100%; padding: 16px; }
+      .header { display: block; }
+      .status { display: inline-block; margin-top: 14px; }
+      .grid-5, .grid-4, .grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
+
 <body>
 
-<div class="container">
+<div class="layout">
 
-  <div class="topo">
-    <div>
-      <h1>ERP Agiliza Credi</h1>
-      <p>Painel gerencial conectado à planilha</p>
+  <aside class="sidebar">
+    <div class="logo">
+      AGILIZA<br>CREDI
     </div>
 
-    <div class="status">
-      ONLINE
-    </div>
-  </div>
+    <div class="menu-title">ERP Gerencial</div>
 
-  <h2 class="titulo">Resultados do Mês</h2>
+    <div class="menu-item">🏠 Painel</div>
+    <div class="menu-item">📊 Operação</div>
+    <div class="menu-item">💰 Financeiro</div>
+    <div class="menu-item">👥 Clientes</div>
+    <div class="menu-item">📅 Agenda</div>
+  </aside>
 
-  <div class="grid">
+  <main class="content">
 
-    <div class="card">
-      <div class="label">Clientes Cadastrados</div>
-      <div class="valor" id="clientes">0</div>
-    </div>
-
-    <div class="card">
-      <div class="label">Vendas do Mês</div>
-      <div class="valor" id="vendasMes">R$ 0,00</div>
-    </div>
-
-    <div class="card">
-      <div class="label">Vendas do Dia</div>
-      <div class="valor" id="vendasDia">R$ 0,00</div>
-    </div>
-
-    <div class="card orange">
-      <div class="label">Comissão Agiliza</div>
-      <div class="valor" id="comissaoAgiliza">R$ 0,00</div>
-    </div>
-
-    <div class="card orange">
-      <div class="label">Comissão Consultoras</div>
-      <div class="valor" id="comissaoConsultoras">R$ 0,00</div>
-    </div>
-
-  </div>
-
-  <div class="bloco">
-    <h2>Operação</h2>
-
-    <div class="mini-grid">
-
-      <div class="mini-card">
-        <div class="titulo-card">Formalização</div>
-        <div class="numero">--</div>
+    <div class="header">
+      <div>
+        <h1>ERP Agiliza Credi</h1>
+        <p>Painel conectado automaticamente à planilha.</p>
       </div>
 
-      <div class="mini-card">
-        <div class="titulo-card">Ag. Desbloqueio</div>
-        <div class="numero">--</div>
+      <div class="status" id="status">
+        Atualizando...
       </div>
-
-      <div class="mini-card">
-        <div class="titulo-card">Ag. Saldo</div>
-        <div class="numero">--</div>
-      </div>
-
-      <div class="mini-card">
-        <div class="titulo-card">Pagas</div>
-        <div class="numero">--</div>
-      </div>
-
     </div>
-  </div>
+
+    <section class="section">
+
+      <h2>Resultados do Mês</h2>
+
+      <div class="grid-5">
+
+        <div class="card card-blue">
+          <div class="label">Clientes</div>
+          <div class="value" id="clientes">0</div>
+        </div>
+
+        <div class="card card-blue">
+          <div class="label">Vendas do Mês</div>
+          <div class="value" id="vendasMes">R$ 0,00</div>
+        </div>
+
+        <div class="card card-blue">
+          <div class="label">Vendas do Dia</div>
+          <div class="value" id="vendasDia">R$ 0,00</div>
+        </div>
+
+        <div class="card card-orange">
+          <div class="label">Comissão Agiliza</div>
+          <div class="value" id="comissaoAgiliza">R$ 0,00</div>
+        </div>
+
+        <div class="card card-orange">
+          <div class="label">Comissão Consultoras</div>
+          <div class="value" id="comissaoConsultoras">R$ 0,00</div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <h2>Operação</h2>
+
+      <div class="grid-4">
+
+        <div class="card">
+          <div class="label">Formalização</div>
+          <div class="mini-value" id="formalizacao">0</div>
+        </div>
+
+        <div class="card">
+          <div class="label">Ag. Desbloqueio</div>
+          <div class="mini-value" id="desbloqueio">0</div>
+        </div>
+
+        <div class="card">
+          <div class="label">Ag. Saldo</div>
+          <div class="mini-value" id="saldo">0</div>
+        </div>
+
+        <div class="card">
+          <div class="label">Pagas</div>
+          <div class="mini-value" id="pagas">0</div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <h2>Financeiro</h2>
+
+      <div class="grid-3">
+
+        <div class="card">
+          <div class="label">A Receber</div>
+          <div class="money-value" id="aReceber">R$ 0,00</div>
+        </div>
+
+        <div class="card">
+          <div class="label">Recebido</div>
+          <div class="money-value" id="recebido">R$ 0,00</div>
+        </div>
+
+        <div class="card">
+          <div class="label">Pago Consultoras</div>
+          <div class="money-value" id="pagoConsultoras">R$ 0,00</div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <div class="footer" id="ultimaAtualizacao">
+      Última atualização: --
+    </div>
+
+  </main>
 
 </div>
 
 <script>
 
-const API_URL = "https://script.google.com/macros/s/AKfycbzBoehJY0KVIJtb8zUE4Nch_U1rXi9EtPcr9CrSMndfwqfFPGOdfsBoHZi1Fe_ILCOW/exec";
+const API_URL =
+"https://script.google.com/macros/s/AKfycbzBoehJY0KVIJtb8zUE4Nch_U1rXi9EtPcr9CrSMndfwqfFPGOdfsBoHZi1Fe_ILCOW/exec";
+
+function moeda(valor) {
+
+  return Number(valor || 0).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+
+}
+
+function numero(valor) {
+
+  return Number(valor || 0).toLocaleString("pt-BR");
+
+}
 
 async function carregarDados() {
 
   try {
 
     const resposta = await fetch(API_URL);
+
     const dados = await resposta.json();
 
-    document.getElementById('clientes').innerText = dados.clientes;
+    document.getElementById("clientes").innerText =
+      numero(dados.clientes);
 
-    document.getElementById('vendasMes').innerText = moeda(dados.vendasMes);
+    document.getElementById("vendasMes").innerText =
+      moeda(dados.vendasMes);
 
-    document.getElementById('vendasDia').innerText = moeda(dados.vendasDia);
+    document.getElementById("vendasDia").innerText =
+      moeda(dados.vendasDia);
 
-    document.getElementById('comissaoAgiliza').innerText = moeda(dados.comissaoAgiliza);
+    document.getElementById("comissaoAgiliza").innerText =
+      moeda(dados.comissaoAgiliza);
 
-    document.getElementById('comissaoConsultoras').innerText = moeda(dados.comissaoConsultoras);
+    document.getElementById("comissaoConsultoras").innerText =
+      moeda(dados.comissaoConsultoras);
+
+    document.getElementById("formalizacao").innerText =
+      numero(dados.formalizacao);
+
+    document.getElementById("desbloqueio").innerText =
+      numero(dados.desbloqueio);
+
+    document.getElementById("saldo").innerText =
+      numero(dados.saldo);
+
+    document.getElementById("pagas").innerText =
+      numero(dados.pagas);
+
+    document.getElementById("aReceber").innerText =
+      moeda(dados.aReceber);
+
+    document.getElementById("recebido").innerText =
+      moeda(dados.recebido);
+
+    document.getElementById("pagoConsultoras").innerText =
+      moeda(dados.comissaoConsultoras);
+
+    document.getElementById("status").innerText =
+      "Online";
+
+    document.getElementById("ultimaAtualizacao").innerText =
+      "Última atualização: " +
+      new Date().toLocaleString("pt-BR");
 
   } catch (erro) {
+
+    document.getElementById("status").innerText =
+      "Erro conexão";
 
     console.log(erro);
 
   }
-
-}
-
-function moeda(valor) {
-
-  return Number(valor || 0).toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL'
-  });
 
 }
 
