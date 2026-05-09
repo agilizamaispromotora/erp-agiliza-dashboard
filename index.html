@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERP Agiliza Credi</title>
+
+  <style>
+    :root {
+      --azul: #0B2C6B;
+      --laranja: #f58220;
+      --fundo: #f5f7fb;
+      --texto: #1f2937;
+      --cinza: #64748b;
+      --branco: #ffffff;
+      --borda: #e5e7eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--fundo);
+      color: var(--texto);
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .topo {
+      background: white;
+      border-radius: 24px;
+      padding: 25px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .topo h1 {
+      color: var(--azul);
+      font-size: 32px;
+    }
+
+    .topo p {
+      color: var(--cinza);
+      margin-top: 5px;
+    }
+
+    .status {
+      background: #dcfce7;
+      color: #166534;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+
+    .titulo {
+      color: var(--azul);
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, var(--azul), #1f4e79);
+      color: white;
+      padding: 24px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .card.orange {
+      background: linear-gradient(135deg, var(--laranja), #ff9d45);
+    }
+
+    .label {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 10px;
+    }
+
+    .valor {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .bloco {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .bloco h2 {
+      color: var(--azul);
+      margin-bottom: 20px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .mini-card {
+      background: var(--fundo);
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .mini-card .titulo-card {
+      color: var(--cinza);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .mini-card .numero {
+      font-size: 26px;
+      font-weight: bold;
+      color: var(--azul);
+    }
+
+    @media(max-width: 768px) {
+      .container {
+        padding: 16px;
+      }
+
+      .topo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="topo">
+    <div>
+      <h1>ERP Agiliza Credi</h1>
+      <p>Painel gerencial conectado à planilha</p>
+    </div>
+
+    <div class="status">
+      ONLINE
+    </div>
+  </div>
+
+  <h2 class="titulo">Resultados do Mês</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="label">Clientes Cadastrados</div>
+      <div class="valor" id="clientes">0</div>
+    </div>
+
+    <div class="card">
+      <div class="label">Vendas do Mês</div>
+      <div class="valor" id="vendasMes">R$ 0,00</div>
+    </div>
+
+    <div class="card">
+      <div class="label">Vendas do Dia</div>
+      <div class="valor" id="vendasDia">R$ 0,00</div>
+    </div>
+
+    <div class="card orange">
+      <div class="label">Comissão Agiliza</div>
+      <div class="valor" id="comissaoAgiliza">R$ 0,00</div>
+    </div>
+
+    <div class="card orange">
+      <div class="label">Comissão Consultoras</div>
+      <div class="valor" id="comissaoConsultoras">R$ 0,00</div>
+    </div>
+
+  </div>
+
+  <div class="bloco">
+    <h2>Operação</h2>
+
+    <div class="mini-grid">
+
+      <div class="mini-card">
+        <div class="titulo-card">Formalização</div>
+        <div class="numero">--</div>
+      </div>
+
+      <div class="mini-card">
+        <div class="titulo-card">Ag. Desbloqueio</div>
+        <div class="numero">--</div>
+      </div>
+
+      <div class="mini-card">
+        <div class="titulo-card">Ag. Saldo</div>
+        <div class="numero">--</div>
+      </div>
+
+      <div class="mini-card">
+        <div class="titulo-card">Pagas</div>
+        <div class="numero">--</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+const API_URL = "https://script.google.com/macros/s/AKfycbzBoehJY0KVIJtb8zUE4Nch_U1rXi9EtPcr9CrSMndfwqfFPGOdfsBoHZi1Fe_ILCOW/exec";
+
+async function carregarDados() {
+
+  try {
+
+    const resposta = await fetch(API_URL);
+    const dados = await resposta.json();
+
+    document.getElementById('clientes').innerText = dados.clientes;
+
+    document.getElementById('vendasMes').innerText = moeda(dados.vendasMes);
+
+    document.getElementById('vendasDia').innerText = moeda(dados.vendasDia);
+
+    document.getElementById('comissaoAgiliza').innerText = moeda(dados.comissaoAgiliza);
+
+    document.getElementById('comissaoConsultoras').innerText = moeda(dados.comissaoConsultoras);
+
+  } catch (erro) {
+
+    console.log(erro);
+
+  }
+
+}
+
+function moeda(valor) {
+
+  return Number(valor || 0).toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL'
+  });
+
+}
+
+carregarDados();
+
+setInterval(carregarDados, 60000);
+
+</script>
+
+</body>
+</html>
